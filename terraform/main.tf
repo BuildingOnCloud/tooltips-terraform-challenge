@@ -7,6 +7,12 @@ resource "aws_db_instance" "principal" {
   deletion_protection = false
   password            = var.db_password
 }
+# Security Group DB
+resource "aws_security_group" "db" {
+  name        = "tienda-prod-db-sg"
+  description = "Acceso a PostgreSQL de produccion solo desde la VPC"
+  vpc_id      = var.vpc_id
+}
 
 resource "aws_security_group_rule" "db" {
   type              = "ingress"
@@ -15,4 +21,10 @@ resource "aws_security_group_rule" "db" {
   protocol          = "tcp"
   cidr_blocks       = [var.vpc_cidr]
   security_group_id = aws_security_group.db.id
+}
+
+# Instance Type for DB
+resource "aws_instance" "trabajador" {
+  ami           = var.trabajador_ami
+  instance_type = "t3.large"
 }
