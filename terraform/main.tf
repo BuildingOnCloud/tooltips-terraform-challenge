@@ -1,11 +1,3 @@
-terraform {
-  backend "s3" {
-    bucket = "tfstate-demo"
-    key    = "prod.tfstate"
-    region = "us-east-1"
-  }
-}
-
 resource "aws_db_instance" "principal" {
   identifier          = "tienda-prod-db"
   engine              = "postgres"
@@ -21,6 +13,6 @@ resource "aws_security_group_rule" "db" {
   from_port         = 5432
   to_port           = 5432
   protocol          = "tcp"
-  cidr_blocks       = ["0.0.0.0/0"]
+  cidr_blocks       = [var.vpc_cidr]
   security_group_id = aws_security_group.db.id
 }
