@@ -14,4 +14,21 @@ evento, el environment ni el workflow, lo que se resume en que cualquiera con pe
 
 - Crear roles diferentes para terraform apply y terraform plan, de manera de segregar los permisos exactos en cada caso, es el principio del menor privilegio.
 
-- Cambiar el assume role solo mediante pull request, esto evita modificaciones a la infra que no sean creando un PR.
+- Solo permitir el assume role mediante pull request en el caso del rol de plan, esto evita modificaciones a la infra que no sean creando un PR.
+
+- El rol de apply solo puede asumirse desde el environment "production"
+
+## 4. Permisos propuestos
+
+### Rol `terraform-plan`: solo lectura
+
+El rol de plan solo tendria lectura sobre toda la infraestructura que gestiona terraform.
+
+### Rol `terraform-apply`: escritura acotada con prohibiciones explícitas
+
+Mismos permisos que el terraform-plan, pero se agrega permiso de modificar solo lo que
+gestiona con Terraform.
+
+Adicionalmente se prohibirian explicitamente operaciones de borrado sobre recursos que deban protegerse como Base de Datos, backups, etc.
+
+Nota: Se asume el nombre del repo de infraestructura org-demo/infra, y el environment de GitHub como "production".
