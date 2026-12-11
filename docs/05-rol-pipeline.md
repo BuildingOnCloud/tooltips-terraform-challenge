@@ -2,13 +2,13 @@
 
 ## 1. Qué permite hoy
 
-`"permisos": [{ "Effect": "Allow", "Action": "*", "Resource": "*" }]` equivale a
-administrador de la cuenta, es la principal debilidad.
+"permisos": [{ "Effect": "Allow", "Action": "*", "Resource": "*" }] equivale a
+administrador de la cuenta, es la principal debilidad, pernmite hacer cualquier operacion.
 
 ## 2. Quién podría usarlo
 
-La definicion tiene "repo:org-demo/*", sin restringir la rama, el
-evento, el environment ni el workflow, lo que se resume en que cualquiera con permiso de escritura en cualquier repo de la organización puede solicitar un token OIDC.
+La definicion tiene "repo:org-demo/*", sin restringir la rama, el evento, el environment ni el workflow, 
+lo que se resume en que cualquiera con permiso de escritura en cualquier repo de la organización puede solicitar un token OIDC.
 
 ## 3. Cómo lo acoto
 
@@ -20,15 +20,15 @@ evento, el environment ni el workflow, lo que se resume en que cualquiera con pe
 
 ## 4. Permisos propuestos
 
-### Rol `terraform-plan`: solo lectura
+### Rol terraform-plan: solo lectura
 
 El rol de plan solo tendria lectura sobre toda la infraestructura que gestiona terraform.
 
-### Rol `terraform-apply`: escritura acotada con prohibiciones explícitas
+### Rol terraform-apply: escritura acotada con prohibiciones explícitas
 
 Mismos permisos que el terraform-plan, pero se agrega permiso de modificar solo lo que
 gestiona con Terraform.
 
 Adicionalmente se prohibirian explicitamente operaciones de borrado sobre recursos que deban protegerse como Base de Datos, backups, etc.
 
-Nota: Se asume el nombre del repo de infraestructura org-demo/infra, y el environment de GitHub como "production".
+**Nota**: Se asume el nombre del repo de infraestructura org-demo/infra, y el environment de GitHub como "production".

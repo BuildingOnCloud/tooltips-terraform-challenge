@@ -1,8 +1,11 @@
+# Punto 1: Aprobacion PR
+
 **1. La base de datos de producción se reemplaza sin respaldo (crítico).**
 
 El cambio de identifier de prod-db a tienda-prod-db obliga a destruir la base y crearla
-de nuevo (plan.txt, líneas 1 a 3: «forces replacement»), nada impide el borrado y no se toma un snapshot final.
-El resultado sería una base nueva y vacía, con otro endpoint, de modo que las aplicaciones quedarían caídas hasta reconfigurarlas.
+de nuevo (plan.txt, líneas 1 a 3: «forces replacement»), nada impide el borrado y no se 
+toma un snapshot final. El resultado sería una base nueva y vacía, con otro endpoint, de modo 
+que las aplicaciones quedarían caídas hasta reconfigurarlas.
 
 **2. La Base de Datos queda abierto a internet (crítico).**
 La regla del puerto 5432 pasa de 10.0.0.0/16 a 0.0.0.0/0 (plan.txt, líneas 6 a 8). Si la
